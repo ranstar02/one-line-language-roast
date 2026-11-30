@@ -16,6 +16,14 @@ OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
+    # Self-validate against the competition gate before writing: the roast
+    # must be 1-160 characters and exactly one line (no newline inside).
+    if not 1 <= len(ROAST) <= 160:
+        raise SystemExit(
+            f"roast must be 1-160 characters, got {len(ROAST)}"
+        )
+    if "\n" in ROAST or "\r" in ROAST:
+        raise SystemExit("roast must be exactly one line")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(ROAST + "\n", encoding="utf-8")
 
